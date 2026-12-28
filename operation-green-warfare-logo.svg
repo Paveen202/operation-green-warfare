@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000" shape-rendering="crispEdges">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#06450f"/><stop offset=".5" stop-color="#8fe62f"/><stop offset="1" stop-color="#0d5517"/></linearGradient></defs>
+<rect width="1500" height="1000" fill="url(#bg)"/>
+<g fill="#c9ff64" opacity=".8"><path d="M0 470h130v-40h90v-40h80v-60h80v-50h90v-60h80v-50h100v-40h120v40h90v50h70v60h80v50h80v60h100v60h120v90H0z"/><path d="M0 810h150v-25h110v25h120v-15h130v20h150v-20h160v20h140v-25h160v25h120v-20h160v90H0z"/></g>
+<g stroke="#09280b" stroke-width="12" stroke-linejoin="miter">
+<!-- left jet --><path fill="#2b8f21" d="M80 130h150l100 45h100l70 35-95 28-70-25H240l-70-40H80z"/><path fill="#b9ff4c" stroke-width="6" d="M105 140h125l90 38h95l35 20h-95l-75-20H230l-65-28h-60z"/>
+<!-- right jet --><path fill="#2b8f21" d="M1420 130h-150l-100 45h-100l-70 35 95 28 70-25h95l70-40h90z"/><path fill="#b9ff4c" stroke-width="6" d="M1395 140h-125l-90 38h-95l-35 20h95l75-20h55l65-28h60z"/>
+<!-- helicopters --><g fill="#21832a"><path d="M65 300h190v45H65z M105 280h90v20h-90z M20 270h280v10H20z M100 345h120v12H100z"/><path d="M1240 300h190v45h-190z M1305 280h90v20h-90z M1200 270h280v10h-280z M1280 345h120v12h-120z"/></g>
+<!-- central tank --><path fill="#217d20" d="M475 265h550v60h55v85H420v-85h55z"/><path fill="#6dd62c" d="M515 245h470v55h50v70H465v-70h50z"/><path fill="#164b16" d="M570 215h360v40h55v45H515v-45h55z"/><path fill="#b9ff4c" d="M600 222h300v24H600z"/><path fill="#164b16" d="M790 225h300v22H790z"/><path fill="#102f0d" d="M460 350h580v52H460z"/><path fill="#6dd62c" d="M485 360h530v25H485z"/><g fill="#102f0d" stroke="none"><rect x="500" y="360" width="45" height="42"/><rect x="575" y="360" width="45" height="42"/><rect x="650" y="360" width="45" height="42"/><rect x="725" y="360" width="45" height="42"/><rect x="800" y="360" width="45" height="42"/><rect x="875" y="360" width="45" height="42"/><rect x="950" y="360" width="45" height="42"/></g>
+<!-- title plaque --><path fill="#102f0d" d="M115 420h1270v285h-160l-45 35H320l-45-35H115z"/><path fill="#3b9e22" d="M145 438h1210v250h-150l-40 30H335l-40-30H145z"/><path fill="#102f0d" d="M175 452h1150v218h-155l-40 28H370l-40-28H175z"/>
+</g>
+<g font-family="monospace" font-weight="900" text-anchor="middle" stroke="#0b2b0b" stroke-width="12" paint-order="stroke" letter-spacing="2">
+<text x="750" y="520" font-size="92" fill="#d7ff75">OPERATION</text>
+<text x="750" y="610" font-size="112" fill="#baff4b">GREEN</text>
+<text x="750" y="685" font-size="92" fill="#baff4b">WARFARE</text></g>
+<!-- lower naval silhouettes --><g stroke="#09280b" stroke-width="10" stroke-linejoin="miter"><path fill="#207e25" d="M20 815h410l-55 80H90z"/><path fill="#5bd12c" d="M95 790h230v30H95z"/><path fill="#207e25" d="M110 755h80v35h-80z"/><path fill="#102f0d" d="M130 735h35v20h-35z"/><path fill="#207e25" d="M1480 815h-410l55 80h285z"/><path fill="#5bd12c" d="M1405 790h-230v30h230z"/><path fill="#207e25" d="M1390 755h-80v35h80z"/><path fill="#102f0d" d="M1370 735h-35v20h35z"/></g>
+<g fill="#5bd12c"><path d="M0 920h180v20h120v-15h150v20h140v-15h170v20h140v-15h150v20h120v-15h230v60H0z"/><path d="M40 965h140v10H40z M360 950h120v10H360z M680 970h140v10H680z M1010 950h130v10h-130z M1300 970h150v10h-150z"/></g>
+</svg>
