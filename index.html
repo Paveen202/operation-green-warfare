@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#000000">
+<title>GREEN WARS</title>
+<meta name="description" content="GREEN WARS — classic Game Boy-inspired retro war game.">
+<meta property="og:title" content="GREEN WARS">
+<meta property="og:description" content="The official GREEN WARS retro pixel-art game.">
+<meta property="og:image" content="operation-green-warfare-logo.svg?v=ogw-logo-1">
+<link rel="icon" type="image/png" sizes="32x32" href="./green-wars-icon.png?v=gw-favicon-20261227-5">
+<link rel="shortcut icon" type="image/png" href="./green-wars-icon.png?v=gw-favicon-20261227-5">
+<link rel="icon" type="image/svg+xml" href="./green-wars-icon.svg?v=gw-favicon-20261227-5">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=gw-apple-icon-20261227-4">
+<style>
+:root{--dark:#0f380f;--mid:#306230;--light:#8bac0f;--pale:#9bbc0f;--paper:#d7e8a4}
+*{box-sizing:border-box}body{margin:0;background:#0b160d;color:var(--paper);font-family:monospace;display:flex;justify-content:center;min-height:100vh;padding:14px;background-image:radial-gradient(#19361b 1px,transparent 1px);background-size:5px 5px}
+#shell{width:min(100%,900px);border:5px solid #344b2a;background:#152a16;box-shadow:0 0 0 4px #071007,0 12px 35px #000;padding:clamp(10px,3vw,22px);align-self:center}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:3px solid var(--mid);padding-bottom:12px;margin-bottom:14px}
+h1{font-size:clamp(21px,5vw,38px);letter-spacing:3px;color:var(--pale);margin:0;text-shadow:3px 3px var(--dark)}.brand-logo{display:block;width:clamp(155px,34vw,330px);height:auto;image-rendering:pixelated}.hero-logo{display:block;width:min(100%,620px);height:auto;margin:0 auto 12px;image-rendering:pixelated}.sub{font-size:11px;letter-spacing:2px;margin-top:5px;color:#8bac0f}.chip{border:2px solid var(--light);padding:7px 9px;font-size:10px;white-space:nowrap}
+#screen{min-height:390px}.hero{border:3px solid var(--mid);background:#0f380f;padding:20px 12px;text-align:center}.shipart{font-size:clamp(26px,7vw,54px);letter-spacing:4px;line-height:1.4;color:var(--pale);white-space:pre; text-shadow:3px 3px #071807}.hero h2{color:var(--pale);letter-spacing:4px;font-size:clamp(18px,4vw,27px);margin:15px 0 8px}.hero p{font-size:12px;line-height:1.7;color:#b7ce72;max-width:520px;margin:8px auto 18px}
+.buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin-top:14px}.btn{font:700 12px monospace;letter-spacing:1px;color:#0f260d;background:var(--pale);border:0;border-bottom:4px solid #48620b;padding:13px 9px;cursor:pointer;min-height:44px}.btn:hover,.btn:focus{background:#d5ed62;outline:2px solid #d5ed62;outline-offset:2px}.btn.secondary{background:#294b25;color:#d4e69b;border:2px solid #63823c;border-bottom-width:4px}.btn:disabled{opacity:.4}
+.garage-vehicle{letter-spacing:.5px}
+.purchase-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(3,12,5,.82)}.purchase-dialog{width:min(100%,420px);border:4px solid var(--light);outline:3px solid var(--mid);background:#102512;box-shadow:0 0 0 6px #071007,0 14px 40px #000;padding:20px;text-align:center;color:var(--paper)}.purchase-dialog h2{margin:0 0 8px;color:var(--pale);font-size:clamp(20px,5vw,27px);letter-spacing:3px;text-shadow:2px 2px #071007}.purchase-dialog .purchase-name{border:2px solid var(--mid);background:#0f380f;padding:12px;margin:14px 0;font-weight:bold;letter-spacing:1px;overflow-wrap:anywhere}.purchase-dialog p{font-size:12px;line-height:1.7}.purchase-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}.purchase-actions .btn{min-width:120px}.purchase-dialog .cost{color:var(--pale);font-size:15px;font-weight:bold}
+.help{font-size:11px;line-height:1.7;color:#b6cb7c;margin:12px 0}.panel{border:2px solid var(--mid);padding:12px;background:#102512;margin:10px 0}.panel h3{font-size:13px;letter-spacing:2px;color:var(--pale);margin:0 0 10px}.hud{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11px;color:#d6e6a0;margin:8px 0}.boardwrap{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;justify-content:center}.grid{display:grid;grid-template-columns:repeat(8,minmax(25px,1fr));gap:3px;width:min(100%,360px);aspect-ratio:1}.cell{background:#355d37;border:1px solid #6b8b43;display:grid;place-items:center;min-width:0;aspect-ratio:1;font:700 clamp(11px,2.8vw,19px) monospace;color:#e0eda8;cursor:pointer;padding:0}.cell.water{background:#1e512e}.cell.hit{background:#8bac0f;color:#102510}.cell.miss{background:#102b1a;color:#6d8a42}.cell.ship{background:#91a943;color:#102510}.cell:disabled{cursor:default}.side{flex:1;min-width:180px;max-width:300px}.status{color:var(--pale);font-size:12px;line-height:1.7;min-height:42px}.canvasbox{border:3px solid var(--light);background:#0c2d18;width:100%;overflow:hidden}.canvasbox canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:none}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.dpad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,40px);gap:4px}.dpad button{padding:4px}.foot{border-top:2px solid var(--mid);padding-top:10px;margin-top:16px;font-size:10px;line-height:1.6;color:#829e4b;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:820px){
+ body{padding:8px;min-height:100dvh;align-items:flex-start}
+ #shell{width:100%;max-width:900px;padding:12px;border-width:4px;align-self:flex-start}
+ #screen{min-height:0}
+ .controls{gap:14px;align-items:stretch}
+ .dpad{grid-template-columns:repeat(3,minmax(58px,1fr));grid-template-rows:repeat(2,54px);gap:7px;width:max-content;max-width:100%}
+ .dpad button{min-width:58px;min-height:54px;padding:8px;font-size:20px;touch-action:none;-webkit-user-select:none;user-select:none}
+ .controls>div:last-child{min-width:0!important;width:100%}
+ .controls>div:last-child .btn{min-height:50px;padding:14px 12px;font-size:13px;touch-action:manipulation}
+ .canvasbox{width:100%}
+ .canvasbox canvas{width:100%;height:auto;touch-action:none}
+ .help{font-size:12px}
+ .side{max-width:none;width:100%}
+ .grid{width:min(100%,360px)}
+}
+@media(max-width:500px){
+ body{padding:5px}
+ #shell{padding:9px;border-width:3px}
+ .hero{padding:15px 8px}
+ .chip{font-size:9px}
+ .controls{flex-direction:column}
+ .dpad{grid-template-columns:repeat(3, minmax(64px,1fr));grid-template-rows:repeat(2,58px);gap:7px;width:100%;justify-content:center}
+ .dpad button{min-width:64px;min-height:58px;font-size:22px}
+ .controls>div:last-child .btn{width:100%;min-height:52px;margin-bottom:4px}
+ .hud{font-size:12px}
+ .grid{width:min(100%,340px)}
+}
+/* Classic Game Boy visual upgrade: styling only, gameplay unchanged */
+html{background:#0f380f}
+body{background-color:#0f380f;background-image:linear-gradient(0deg,rgba(15,56,15,.14) 50%,transparent 50%),linear-gradient(90deg,rgba(139,172,15,.045) 50%,transparent 50%);background-size:4px 4px,8px 8px;image-rendering:pixelated}
+#shell{border:6px solid #306230;outline:3px solid #071007;background:#0f380f;box-shadow:0 0 0 7px #071007,8px 8px 0 #071007}
+header{border-bottom:4px solid #306230}
+h1,.hero h2,.panel h3,.purchase-dialog h2{text-shadow:2px 2px 0 #071007,4px 4px 0 #306230}
+.hero,.panel{border:3px solid #8bac0f;outline:2px solid #306230;border-radius:0;box-shadow:4px 4px 0 #071007}
+.btn{border:2px solid #d7e8a4;border-bottom:5px solid #306230;border-radius:0;box-shadow:3px 3px 0 #071007;text-transform:uppercase;image-rendering:pixelated}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #071007}
+.chip,.cell,.canvasbox{border-radius:0;box-shadow:3px 3px 0 #071007}
+.canvasbox{border:4px solid #8bac0f;background:#0f380f}
+.canvasbox canvas{image-rendering:pixelated;filter:contrast(1.08) saturate(.8)}
+.purchase-dialog{outline:3px solid #306230;box-shadow:0 0 0 6px #071007,6px 6px 0 #071007}
+#screen{image-rendering:pixelated}
+</style>
+</head>
+<body><main id="shell">
+<header><div><img class="brand-logo" src="./operation-green-warfare-logo.svg?v=ogw-logo-1" alt="Operation Green Warfare retro pixel-art logo" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><strong class="logo-fallback" style="display:none;font-size:clamp(22px,5vw,38px);letter-spacing:3px;color:#9bbc0f">GREEN WARS</strong><div class="sub">RETRO COMMAND // 1989</div></div><div class="chip">DMG-01<br>SEA OPS</div></header>
+<div id="screen"></div>
+<div class="foot"><span>PIXEL FLEET SYSTEMS</span><span>ARCADE • STRATEGY • COMMAND</span><span>V1.0</span></div>
+</main>
+<script>
+(function(){
+const screen=document.getElementById('screen');
+const COIN_KEY='greenWarsCoins';
+const VEHICLE_KEY='greenWarsOwnedVehicles';
+// Ensure players with an empty/missing wallet can access the shop.
+if(localStorage.getItem('greenWarsStarterGrant')!=='1'){if(!Number(localStorage.getItem(COIN_KEY)||0))localStorage.setItem(COIN_KEY,'500');localStorage.setItem('greenWarsStarterGrant','1')}
+if(!Number(localStorage.getItem(COIN_KEY)||0))localStorage.setItem(COIN_KEY,'500');
+const VEHICLES=[{name:'ARMORED JEEP',cost:80,type:'jeep',area:'LAND'},{name:'ARMORED PERSONNEL CARRIER',cost:120,type:'apc',area:'LAND'},{name:'HEAVY TANK',cost:180,type:'heavyTank',area:'LAND'},{name:'ROCKET ARTILLERY',cost:220,type:'artillery',area:'LAND'},{name:'ARMORED MISSILE TRUCK',cost:250,type:'rocketTruck',area:'LAND'},{name:'PATROL BOAT',cost:90,type:'patrolBoat',area:'SEA'},{name:'DESTROYER',cost:160,type:'destroyer',area:'SEA'},{name:'BATTLESHIP',cost:240,type:'battleship',area:'SEA'},{name:'FAST ATTACK CRAFT',cost:85,type:'attackCraft',area:'WATER'},{name:'RIVER GUNBOAT',cost:140,type:'gunboat',area:'WATER'},{name:'AMPHIBIOUS CARRIER',cost:210,type:'amphibCarrier',area:'WATER'},{name:'INTERCEPTOR JET',cost:110,type:'interceptor',area:'AIR'},{name:'HEAVY FIGHTER',cost:190,type:'heavyFighter',area:'AIR'},{name:'STEALTH JET',cost:260,type:'stealthJet',area:'AIR'}];
+const weapons=[
+{name:'NAVAL CANNONS',cost:0,kind:'shot'},
+{name:'TORPEDOES',cost:30,kind:'torpedo'},
+{name:'DEPTH CHARGES',cost:25,kind:'charge'},
+{name:'NAVAL MISSILES',cost:45,kind:'missile'},
+{name:'HOMING TORPEDOES',cost:40,kind:'torpedo'},
+{name:'SEA MINES',cost:25,kind:'mine'},
+{name:'RAPID-FIRE GUNS',cost:35,kind:'rapid'},
+{name:'LONG-RANGE SHELLS',cost:40,kind:'shell'},
+{name:'SONAR DISRUPTOR',cost:30,kind:'sonar'},
+{name:'AIR WEAPONS',cost:0,kind:'air'},
+{name:'AIR-TO-AIR MISSILES',cost:35,kind:'missile'},
+{name:'PRECISION ROCKETS',cost:45,kind:'rocket'},
+{name:'HELICOPTER WEAPONS',cost:40,kind:'heli'},
+{name:'FLAK BURST',cost:30,kind:'flak'},
+{name:'GUIDED MISSILES',cost:50,kind:'missile'},
+{name:'RAPID-FIRE CANNON',cost:35,kind:'rapid'},
+{name:'DIVE BOMBS',cost:40,kind:'bomb'},
+{name:'COUNTERMEASURE FLARES',cost:25,kind:'flare'},
+{name:'TANK WEAPONS',cost:0,kind:'tank'},
+{name:'HEAVY TANK SHELLS',cost:30,kind:'shell'},
+{name:'TANK ROCKETS',cost:40,kind:'rocket'},
+{name:'ARMOR-PIERCING ROUNDS',cost:35,kind:'ap'},
+{name:'LAND MINES',cost:25,kind:'mine'},
+{name:'GUIDED ANTI-TANK MISSILES',cost:50,kind:'missile'},
+{name:'BURST CANNON',cost:45,kind:'rapid'},
+{name:'SIEGE SHELLS',cost:55,kind:'shell'},
+{name:'SMOKE SCREEN',cost:20,kind:'smoke'},
+{name:'DEFENSIVE SHIELDS',cost:60,kind:'shield'},
+ {name:"WAVE BREAKER",cost:35,kind:"torpedo"},
+ {name:"TIDAL BURST",cost:40,kind:"charge"},
+ {name:"HARBOR GUARD",cost:45,kind:"shield"},
+ {name:"SONAR PULSE",cost:30,kind:"sonar"},
+ {name:"DEEP CURRENT",cost:40,kind:"shell"},
+ {name:"OCEAN SPARK",cost:35,kind:"rapid"},
+ {name:"STORM LANCE",cost:50,kind:"missile"},
+ {name:"REEF RUNNER",cost:30,kind:"shot"},
+ {name:"ABYSS CHARGE",cost:45,kind:"charge"},
+ {name:"CARRIER COVER",cost:55,kind:"air"},
+ {name:"MOONLIT SALVO",cost:45,kind:"shell"},
+ {name:"NEPTUNE'S CALL",cost:60,kind:"missile"},
+ {name:"RIVER RIPPLE",cost:30,kind:"shot"},
+ {name:"DELTA BURST",cost:35,kind:"rapid"},
+ {name:"MARSH GUARD",cost:40,kind:"shield"},
+ {name:"FLOODGATE PULSE",cost:35,kind:"sonar"},
+ {name:"CURRENT CHASER",cost:45,kind:"torpedo"},
+ {name:"BANK DEFENDER",cost:35,kind:"shell"},
+ {name:"MIST VEIL",cost:25,kind:"smoke"},
+ {name:"REED RUNNER",cost:30,kind:"shot"},
+ {name:"RAPID RAPIDS",cost:40,kind:"rapid"},
+ {name:"WATERLINE WARD",cost:50,kind:"shield"},
+ {name:"ESTUARY FLASH",cost:45,kind:"missile"},
+ {name:"TIDEMARK SURGE",cost:55,kind:"charge"},
+ {name:"DUST BURST",cost:30,kind:"rapid"},
+ {name:"BOULDER BREAKER",cost:40,kind:"shell"},
+ {name:"IRON WALL",cost:45,kind:"shield"},
+ {name:"TRACK THUNDER",cost:35,kind:"shot"},
+ {name:"RIDGELINE ROCKET",cost:45,kind:"rocket"},
+ {name:"SMOKE VEIL",cost:25,kind:"smoke"},
+ {name:"TERRAIN PULSE",cost:35,kind:"ap"},
+ {name:"FORTRESS SALVO",cost:50,kind:"shell"},
+ {name:"DUNE DASH",cost:30,kind:"rapid"},
+ {name:"RANGER FLARE",cost:25,kind:"flare"},
+ {name:"STONEFALL",cost:45,kind:"charge"},
+ {name:"BASTION BLAST",cost:55,kind:"missile"},
+ {name:"SKY SPARK",cost:30,kind:"rapid"},
+ {name:"CLOUD PIERCER",cost:45,kind:"missile"},
+ {name:"WING SHIELD",cost:45,kind:"shield"},
+ {name:"JETSTREAM BURST",cost:35,kind:"shot"},
+ {name:"THUNDER DIVE",cost:45,kind:"bomb"},
+ {name:"CIRRUS ROCKET",cost:40,kind:"rocket"},
+ {name:"ECHO FLARE",cost:25,kind:"flare"},
+ {name:"HORIZON SALVO",cost:50,kind:"shell"},
+ {name:"STORMWING",cost:45,kind:"heli"},
+ {name:"AURORA PULSE",cost:35,kind:"flak"},
+ {name:"STRATOSPHERE LANCE",cost:55,kind:"missile"},
+ {name:"SKYWARD GUARD",cost:50,kind:"shield"}
+];
+let state={area:'SEA',weapon:'NAVAL CANNONS',unlocked:['NAVAL CANNONS','TANK WEAPONS','AIR WEAPONS'],coins:Number(localStorage.getItem(COIN_KEY)||0),running:false,keys:{},player:{x:100,y:195,hp:100},enemies:[],shots:[],effects:[],score:0,wave:1,last:0,spawnedPlanes:0,spawnedSubs:0,spawnedHelis:0,paused:false,gameOver:false,won:false,pendingPurchase:null,pendingVehicle:null,ownedVehicles:JSON.parse(localStorage.getItem(VEHICLE_KEY)||'[]'),selectedVehicle:'tank',selectedVehicles:JSON.parse(localStorage.getItem('greenWarsSelectedVehicles')||'{"LAND":"tank","SEA":"ship","WATER":"ship","AIR":"jet"}'),collisionAt:0,collisionX:0,collisionY:0,vehicleSlots:[],activeVehicleIndex:0,vehicleAmmo:[],maxVehicleAmmo:20};
+const palette={dark:'#0f380f',mid:'#306230',light:'#8bac0f',pale:'#9bbc0f',paper:'#d7e8a4'};
+function btn(label,action,secondary){return '<button class="btn '+(secondary?'secondary':'')+'" data-action="'+action+'">'+label+'</button>'}
+function saveCoins(){localStorage.setItem(COIN_KEY,String(state.coins))}
+function ownedVehicleTypes(area=state.area){
+return VEHICLES.filter(v=>v.area===area&&state.ownedVehicles.includes(v.name)).filter((v,i,arr)=>arr.findIndex(x=>x.type===v.type)===i);
+}
+function ownedVehicleInstances(area=state.area){
+return state.ownedVehicles.map(name=>VEHICLES.find(v=>v.name===name)).filter(v=>v&&v.area===area);
+}
+function currentVehicleType(){
+return state.vehicleSlots[state.activeVehicleIndex]?.type||(state.selectedVehicles[state.area]||(state.area==='LAND'?'tank':state.area==='AIR'?'jet':'ship'));
+}
+function changeVehicle(){
+if(!state.running||state.paused||state.gameOver)return;
+if(state.vehicleSlots.length<2){message('OWN AT LEAST 2 VEHICLES IN THE '+state.area+' GARAGE TO SWITCH.');return}
+state.activeVehicleIndex=(state.activeVehicleIndex+1)%state.vehicleSlots.length;
+const next=state.vehicleSlots[state.activeVehicleIndex];
+state.selectedVehicles[state.area]=next.type;
+if(state.area==='LAND')state.selectedVehicle=next.type;
+localStorage.setItem('greenWarsSelectedVehicles',JSON.stringify(state.selectedVehicles));
+message('VEHICLE CHANGED: '+next.name+' — AMMO '+state.vehicleAmmo[state.activeVehicleIndex]+'/'+state.maxVehicleAmmo+'.');
+}
+
+function menu(){
+state.running=false;state.inBattle=false;
+screen.innerHTML='<section class="hero"><img class="hero-logo" src="./operation-green-warfare-logo.svg?v=ogw-logo-1" alt="Operation Green Warfare retro pixel-art logo" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><strong class="logo-fallback" style="display:none;font-size:clamp(22px,5vw,38px);letter-spacing:3px;color:#9bbc0f">GREEN WARS</strong><div class="sub">RETRO COMMAND // 1989</div><p>Command your forces across land, sea, air and water.<br>Same original GREEN SEA graphics. New battles.</p>'+btn('START MISSION','select-area')+'</section><div class="panel"><h3>WAR CHEST</h3><div class="hud"><span>COINS: <b>'+state.coins+'</b> ◉</span><span>WIN MORE · LOSE LESS</span></div>'+btn('WEAPONS & EQUIPMENT','weapons',true)+'</div><div class="help">MOVE: ARROW KEYS / WASD · FIRE: SPACE OR FIRE BUTTON · Enemy vehicle collisions end the mission.</div>';
+}
+function areaMenu(){
+state.running=false;state.inBattle=false;
+screen.innerHTML='<div class="panel"><h3>SELECT YOUR BATTLEFIELD</h3><div class="buttons">'+btn('LAND — TANKS','area-LAND')+btn('SEA — SHIPS & SUBS','area-SEA')+btn('AIR — JETS & HELICOPTERS','area-AIR')+btn('WATER — NAVAL BATTLE','area-WATER')+'</div><p class="help">Choose a domain. Your starting vehicles and enemy fleet will match it.</p>'+btn('BACK','menu',true)+'</div>';
+}
+function weaponsForArea(){
+const map={
+LAND:['TANK WEAPONS','HEAVY TANK SHELLS','TANK ROCKETS','ARMOR-PIERCING ROUNDS','LAND MINES','GUIDED ANTI-TANK MISSILES','BURST CANNON','SIEGE SHELLS','SMOKE SCREEN','DEFENSIVE SHIELDS',"DUST BURST","BOULDER BREAKER","IRON WALL","TRACK THUNDER","RIDGELINE ROCKET","SMOKE VEIL","TERRAIN PULSE","FORTRESS SALVO","DUNE DASH","RANGER FLARE","STONEFALL","BASTION BLAST"],
+SEA:['NAVAL CANNONS','TORPEDOES','DEPTH CHARGES','NAVAL MISSILES','HOMING TORPEDOES','SEA MINES','RAPID-FIRE GUNS','LONG-RANGE SHELLS','SONAR DISRUPTOR','DEFENSIVE SHIELDS',"WAVE BREAKER","TIDAL BURST","HARBOR GUARD","SONAR PULSE","DEEP CURRENT","OCEAN SPARK","STORM LANCE","REEF RUNNER","ABYSS CHARGE","CARRIER COVER","MOONLIT SALVO","NEPTUNE'S CALL"],
+WATER:['NAVAL CANNONS','TORPEDOES','DEPTH CHARGES','NAVAL MISSILES','HOMING TORPEDOES','SEA MINES','RAPID-FIRE GUNS','LONG-RANGE SHELLS','SONAR DISRUPTOR','DEFENSIVE SHIELDS',"RIVER RIPPLE","DELTA BURST","MARSH GUARD","FLOODGATE PULSE","CURRENT CHASER","BANK DEFENDER","MIST VEIL","REED RUNNER","RAPID RAPIDS","WATERLINE WARD","ESTUARY FLASH","TIDEMARK SURGE"],
+AIR:['AIR WEAPONS','AIR-TO-AIR MISSILES','PRECISION ROCKETS','HELICOPTER WEAPONS','FLAK BURST','GUIDED MISSILES','RAPID-FIRE CANNON','DIVE BOMBS','COUNTERMEASURE FLARES','DEFENSIVE SHIELDS',"SKY SPARK","CLOUD PIERCER","WING SHIELD","JETSTREAM BURST","THUNDER DIVE","CIRRUS ROCKET","ECHO FLARE","HORIZON SALVO","STORMWING","AURORA PULSE","STRATOSPHERE LANCE","SKYWARD GUARD"]
+};
+return weapons.filter(w=>(map[state.area]||map.SEA).includes(w.name));
+}
+function setDefaultWeapon(){
+const available=weaponsForArea();
+if(!available.some(w=>w.name===state.weapon&&state.unlocked.includes(w.name)))state.weapon=(available.find(w=>state.unlocked.includes(w.name))||available[0]).name;
+}
+function weaponsMenu(inBattle){
+if(!inBattle)state.running=false;
+setDefaultWeapon();
+const available=weaponsForArea();
+let html='<div class="panel"><h3>'+ (inBattle?'CHANGE EQUIPMENT':'WEAPONS FOR '+state.area)+'</h3><p class="help">'+(state.area==='LAND'?'LAND battles use tank weapons.':state.area==='AIR'?'AIR battles use fighter and helicopter weapons.':'SEA battles use naval cannons and torpedoes.')+' Only equipment for this battlefield is shown.</p><div class="hud"><span>COINS: '+state.coins+' ◉</span><span>FREE + COIN UNLOCKS</span></div><div class="buttons">';
+available.forEach(w=>{let owned=state.unlocked.includes(w.name),selected=state.weapon===w.name;html+=btn((selected?'✓ ':'')+w.name+' — '+(owned?'UNLOCKED':w.cost+' COINS'),owned?'weapon-'+w.name.replace(/ /g,'_'):'buy-'+w.name.replace(/ /g,'_'),!selected)});
+html+='</div>';
+if(!inBattle){let areaVehicles=VEHICLES.filter(v=>v.area===state.area);html+='<div class="panel"><h3>'+state.area+' VEHICLE GARAGE</h3><p class="help">Buy and select vehicles for '+state.area+' battles. Current vehicle: '+(state.selectedVehicles[state.area]||state.selectedVehicle).toUpperCase()+'.</p><div class="buttons">';areaVehicles.forEach(v=>{let count=state.ownedVehicles.filter(n=>n===v.name).length,selected=(state.selectedVehicles[state.area]||state.selectedVehicle)===v.type;html+=btn((selected?'✓ ':'')+v.name+' — '+count+' OWNED | BUY '+v.cost+' COINS','vehicle-buy-'+v.type,false);if(count>0)html+=btn('SELECT '+v.name+' (x'+count+')','vehicle-select-'+v.type,selected)});html+='</div></div>'}
+html+='<p class="help">Choose your weapons after choosing the battlefield. You can change them again during battle.</p>'+(inBattle?btn('RETURN TO BATTLE','back-weapons'):btn('START BATTLE','start'))+btn(inBattle?'RETURN TO BATTLE':'BACK','back-weapons',true)+'</div>';
+screen.innerHTML=html;
+}
+function begin(){
+state.inBattle=true;state.running=false;state.gameOver=false;state.won=false;state.paused=false;state.score=0;state.player={x:95,y:195,hp:100};state.shots=[];state.effects=[];state.spawnedPlanes=0;state.spawnedSubs=0;state.spawnedHelis=0;state.enemies=[];state.collisionAt=0;state.collisionX=0;state.collisionY=0;
+state.vehicleSlots=ownedVehicleInstances(state.area);
+if(!state.vehicleSlots.length){const fallback=state.area==='LAND'?'HEAVY TANK':state.area==='AIR'?'INTERCEPTOR JET':state.area==='WATER'?'FAST ATTACK CRAFT':'PATROL BOAT';state.vehicleSlots=[VEHICLES.find(v=>v.name===fallback)];}
+const selected=state.selectedVehicles[state.area]||(state.area==='LAND'?'tank':state.area==='AIR'?'jet':'ship');
+state.activeVehicleIndex=Math.max(0,state.vehicleSlots.findIndex(v=>v.type===selected));
+state.vehicleAmmo=state.vehicleSlots.map(()=>state.maxVehicleAmmo);
+let types=state.area==='LAND'?['tank','tank','heavyTank','apc','artillery','jeep','rocketTruck','tank','apc','artillery']:state.area==='AIR'?['jet','jet','heli','jet','heli','jet','heli','jet','heli','jet']:state.area==='SEA'?['ship','sub','ship','sub','ship','ship','sub','ship','sub','ship']:['ship','sub','ship','sub','ship','jet','ship','sub','jet','ship'];
+types.forEach((type,i)=>state.enemies.push({type,x:440+(i%3)*80,y:45+(i*61)%300,baseY:45+(i*61)%300,hp:1,vx:-(.55+(i%3)*.18),phase:i*.9}));
+battleScreen();state.running=true;state.last=0;requestAnimationFrame(loop);
+}
+function battleScreen(){
+let deployment='';
+if(state.area==='SEA'||state.area==='WATER'){
+ deployment=btn('PLANES','planes',true)+btn('SUBMARINES','subs',true)+btn('HELICOPTERS','helis',true);
+}else if(state.area==='AIR'){
+ deployment=btn('PLANES','planes',true)+btn('HELICOPTERS','helis',true);
+}
+let domainHint=state.area==='LAND'?'LAND BATTLE: TANKS AND TANK WEAPONS ONLY.':state.area==='AIR'?'AIR BATTLE: FIGHTER JETS AND HELICOPTERS.': 'NAVAL BATTLE: SHIPS, SUBMARINES AND CARRIER SUPPORT.';
+screen.innerHTML='<div class="hud"><span>'+state.area+' THEATRE</span><span>HULL <b id="hp">100</b>% · SCORE <b id="score">0</b> · AMMO <b id="ammo">'+(state.vehicleAmmo[state.activeVehicleIndex]??state.maxVehicleAmmo)+'</b> · COINS <b id="coins">'+state.coins+'</b> ◉</span></div><div class="canvasbox"><canvas id="sea" width="640" height="390"></canvas></div><div class="controls"><div class="dpad"><span></span><button class="btn secondary" data-key="ArrowUp">▲</button><span></span><button class="btn secondary" data-key="ArrowLeft">◀</button><button class="btn secondary" data-key="ArrowDown">▼</button><button class="btn secondary" data-key="ArrowRight">▶</button></div><div style="flex:1;min-width:180px"><p class="help">Move with WASD / arrows. SPACE or FIRE attacks. '+domainHint+' Avoid enemy vehicles.</p>'+btn('FIRE','fire')+deployment+(ownedVehicleInstances(state.area).length>=2?btn('CHANGE VEHICLE [V]','change-vehicle',true):'')+btn('CHANGE WEAPON','battle-weapons',true)+btn('PAUSE','pause',true)+btn('MAIN MENU','menu',true)+'</div></div><div class="status" id="arcstatus">MISSION ACTIVE — DESTROY THE ENEMY UNITS. COLLISIONS ARE DEADLY.</div>';
+}
+function drawPixelVehicle(ctx,type,x,y,enemy){
+ctx.save();ctx.translate(Math.round(x),Math.round(y));
+ctx.fillStyle=enemy?'#8bac0f':'#d7e8a4';
+if(type==='tank'){
+ctx.fillRect(-19,-8,38,12);ctx.fillRect(-13,-13,26,6);ctx.fillRect(0,-16,21,3);ctx.fillStyle='#0f380f';for(let i=-13;i<=13;i+=9)ctx.fillRect(i,2,5,3);
+}else if(type==='jeep'){ctx.fillRect(-18,-7,36,10);ctx.fillRect(-10,-13,17,7);ctx.fillRect(-7,-11,10,4);ctx.fillStyle='#0f380f';ctx.fillRect(-13,3,8,5);ctx.fillRect(7,3,8,5);
+}else if(type==='apc'){ctx.fillRect(-20,-9,40,16);ctx.fillRect(-9,-14,22,6);ctx.fillStyle='#0f380f';for(let i=-14;i<=14;i+=9)ctx.fillRect(i,5,5,4);
+}else if(type==='heavyTank'){ctx.fillRect(-22,-9,44,14);ctx.fillRect(-16,-15,27,8);ctx.fillRect(3,-18,20,4);ctx.fillStyle='#0f380f';for(let i=-16;i<=16;i+=8)ctx.fillRect(i,4,5,4);
+}else if(type==='artillery'){ctx.fillRect(-20,-8,36,13);ctx.fillRect(-10,-14,19,7);ctx.fillRect(0,-18,25,3);ctx.fillStyle='#0f380f';for(let i=-14;i<=14;i+=9)ctx.fillRect(i,4,5,4);
+}else if(type==='rocketTruck'){ctx.fillRect(-20,-7,38,12);ctx.fillRect(-7,-15,23,8);ctx.fillRect(-4,-19,4,4);ctx.fillRect(2,-19,4,4);ctx.fillRect(8,-19,4,4);ctx.fillStyle='#0f380f';ctx.fillRect(-14,4,7,4);ctx.fillRect(7,4,7,4);
+}else if(type==='patrolBoat'||type==='attackCraft'){ctx.fillRect(-20,-6,40,12);ctx.fillRect(-10,-12,20,6);ctx.fillRect(5,-16,9,4);ctx.fillStyle='#0f380f';ctx.fillRect(-17,6,6,3);ctx.fillRect(11,6,6,3);
+}else if(type==='destroyer'||type==='gunboat'){ctx.fillRect(-22,-7,44,14);ctx.fillRect(-12,-13,24,6);ctx.fillRect(3,-17,13,4);ctx.fillRect(-20,7,40,3);
+}else if(type==='battleship'||type==='amphibCarrier'){ctx.fillRect(-25,-8,50,16);ctx.fillRect(-12,-14,28,6);ctx.fillRect(-21,-12,7,4);ctx.fillRect(5,-18,14,4);ctx.fillRect(-20,8,40,3);
+}else if(type==='interceptor'||type==='heavyFighter'||type==='stealthJet'){ctx.fillRect(-20,-4,40,8);ctx.fillRect(-8,-14,16,28);ctx.fillRect(13,-3,8,6);if(type==='heavyFighter'){ctx.fillRect(-16,-9,9,4);ctx.fillRect(-16,5,9,4)}if(type==='stealthJet'){ctx.fillRect(-17,-8,10,16)}
+}else if(type==='jet'){
+ctx.fillRect(-20,-3,39,6);ctx.fillRect(-5,-12,12,24);ctx.fillRect(7,-5,11,10);ctx.fillRect(-19,-7,8,14);
+}else if(type==='heli'){
+ctx.fillRect(-15,-4,25,9);ctx.fillRect(7,-7,5,5);ctx.fillRect(-4,-9,10,5);ctx.fillRect(-22,-13,43,2);ctx.fillRect(-2,-15,2,4);ctx.fillRect(-10,6,19,2);
+}else if(type==='sub'){
+ctx.fillRect(-19,-6,38,12);ctx.fillRect(-5,-10,12,4);ctx.fillRect(0,-13,3,4);ctx.fillStyle='#0f380f';ctx.fillRect(10,-2,3,3);
+}else{
+ctx.fillRect(-20,-6,40,12);ctx.fillRect(-10,-11,20,5);ctx.fillRect(-5,-15,12,4);ctx.fillStyle='#0f380f';ctx.fillRect(-8,-4,5,3);ctx.fillRect(2,-4,5,3);
+}
+ctx.restore();
+}
+function drawExplosion(ctx,x,y,ts){
+// Big, readable Game Boy-style pixel explosion for a vehicle crash.
+const age=Math.max(0,ts-(state.collisionAt||ts));
+const progress=Math.min(1,age/900);
+const radius=8+Math.sin(Math.min(1,age/900)*Math.PI)*39;
+const cx=Math.round(x),cy=Math.round(y);
+ctx.save();
+ctx.imageSmoothingEnabled=false;
+// Brief bright flash, then a chunky expanding blast.
+if(age<110){ctx.fillStyle='rgba(215,232,164,0.32)';ctx.fillRect(0,0,640,390);}
+ctx.fillStyle='#8bac0f';
+ctx.fillRect(cx-radius,cy-5,radius*2,10);
+ctx.fillRect(cx-5,cy-radius,10,radius*2);
+ctx.fillRect(cx-radius*.72,cy-radius*.72,Math.max(4,radius*1.44),Math.max(4,radius*1.44));
+ctx.fillStyle='#d7e8a4';
+ctx.fillRect(cx-radius*.42,cy-radius*.42,Math.max(4,radius*.84),Math.max(4,radius*.84));
+ctx.fillRect(cx-radius*.9,cy-3,8,6);ctx.fillRect(cx+radius*.7,cy-3,9,6);
+ctx.fillRect(cx-3,cy-radius*.9,6,8);ctx.fillRect(cx-3,cy+radius*.7,6,9);
+// Square sparks fly outward in fixed directions so the animation stays crisp and deterministic.
+const sparks=[[1,0],[-1,0],[0,1],[0,-1],[.72,.72],[-.72,.72],[.72,-.72],[-.72,-.72],[1,.35],[-1,-.35],[.35,-1],[-.35,1]];
+const travel=8+progress*48;
+sparks.forEach((v,i)=>{
+ const sx=cx+v[0]*travel,sy=cy+v[1]*travel;
+ ctx.fillStyle=i%3===0?'#d7e8a4':i%2===0?'#9bbc0f':'#306230';
+ ctx.fillRect(Math.round(sx),Math.round(sy),i%3===0?5:4,i%3===0?5:4);
+});
+ctx.fillStyle='#0f380f';ctx.fillRect(cx-4,cy-4,8,8);
+ctx.restore();
+}
+function drawScene(ctx){
+ctx.fillStyle='#0f380f';ctx.fillRect(0,0,640,390);
+for(let y=8;y<390;y+=22)for(let x=((Math.floor(y/22)%2)*10);x<640;x+=30){ctx.fillStyle=((x+y)%3===0)?'#306230':'#1d512b';ctx.fillRect(x,y,12,2);ctx.fillRect(x+4,y-3,2,8)}
+if(state.area==='LAND'){ctx.fillStyle='#306230';for(let i=0;i<9;i++){ctx.fillRect((i*83)%640,(i*47)%390,25,4)}}
+else {ctx.fillStyle='#8bac0f';for(let i=0;i<5;i++){ctx.fillRect(510+i*20,12+i*8,13,2)}}
+if(state.area==='SEA'||state.area==='WATER'){
+// carrier sprite in the original palette
+ctx.fillStyle='#d7e8a4';ctx.fillRect(18,30,82,15);ctx.fillRect(32,24,40,6);ctx.fillStyle='#0f380f';ctx.fillRect(38,34,9,4);ctx.fillRect(57,34,9,4);
+}
+}
+function fire(){
+if(!state.running||state.paused||state.gameOver)return;
+let kind=weapons.find(w=>w.name===state.weapon)?.kind||'shot';
+if(kind==='shield'){state.player.hp=Math.min(100,state.player.hp+20);let el=document.getElementById('arcstatus');if(el)el.textContent='DEFENSIVE SHIELD ACTIVATED — HULL REINFORCED.';return}
+const ammo=state.vehicleAmmo[state.activeVehicleIndex]??state.maxVehicleAmmo;
+if(ammo<=0){message('OUT OF AMMO! PRESS V OR TAP CHANGE VEHICLE TO SWITCH TO ANOTHER VEHICLE.');return}
+state.vehicleAmmo[state.activeVehicleIndex]=ammo-1;
+const ammoEl=document.getElementById('ammo');if(ammoEl)ammoEl.textContent=state.vehicleAmmo[state.activeVehicleIndex];
+state.shots.push({x:state.player.x+20,y:state.player.y,vx:kind==='torpedo'?5.5:6.5,kind});
+if(state.vehicleAmmo[state.activeVehicleIndex]===0)message('AMMO EMPTY! SWITCH VEHICLES WITH V OR CHANGE VEHICLE.');
+}
+
+function deploy(type){
+if(!state.running||state.paused||state.gameOver)return;
+let x=state.area==='SEA'||state.area==='WATER'?100:state.player.x+15;
+let y=state.area==='SEA'||state.area==='WATER'?44+Math.random()*45:state.player.y-20;
+if(type==='jet'){state.spawnedPlanes++;state.enemies.push({type:'jet',x:x+25,y,baseY:y,hp:1,vx:4,phase:Math.random()*4,ally:true});message('FIGHTER JET LIFTED OFF FROM THE CARRIER!')}
+if(type==='sub'){state.spawnedSubs++;state.enemies.push({type:'sub',x:x+20,y:y+20,baseY:y+20,hp:1,vx:3.2,phase:Math.random()*4,ally:true});message('SUBMARINE RELEASED FROM THE CARRIER!')}
+if(type==='heli'){state.spawnedHelis++;state.enemies.push({type:'heli',x:x+20,y:y+35,baseY:y+35,hp:1,vx:3.6,phase:Math.random()*4,ally:true});message('HELICOPTER DEPLOYED!')}
+}
+function message(t){let el=document.getElementById('arcstatus');if(el)el.textContent=t}
+function finish(win){
+if(state.gameOver)return;state.inBattle=false;state.running=false;state.gameOver=true;state.won=win;
+let reward=win?50:20;
+state.coins+=reward;saveCoins();
+screen.innerHTML='<section class="hero"><div class="shipart">'+(win?'▰ ▰ ▰<br>VICTORY<br>▰ ▰ ▰':'~ ≋ ~<br>MISSION LOST<br>~ ≋ ~')+'</div><h2>'+(win?'BATTLE WON!':'BATTLE LOST')+'</h2><p>'+(win?'Enemy forces cleared. Excellent command!':'Your vehicle was destroyed. Regroup and try again.')+'<br>'+(win?'VICTORY REWARD: +':'DEFEAT REWARD: +')+reward+' COINS</p><div class="hud"><span>TOTAL COINS: '+state.coins+' ◉</span><span>SCORE: '+state.score+'</span></div>'+btn('REMATCH','rematch')+btn('SELECT BATTLEFIELD','select-area',true)+btn('MAIN MENU','menu',true)+'</section>';
+}
+function loop(ts){
+if(!state.running)return;
+if(state.paused){state.last=ts;requestAnimationFrame(loop);return}
+const canvas=document.getElementById('sea');if(!canvas){state.running=false;return}
+const ctx=canvas.getContext('2d');const dt=Math.min(((ts-state.last)||16)/16,2);state.last=ts;
+drawScene(ctx);
+// Once a collision starts, hide the player and enemy vehicles so only the explosion remains.
+if(state.collisionAt){
+ drawExplosion(ctx,state.collisionX,state.collisionY,ts);
+ if(ts-state.collisionAt>900){finish(false);return}
+ requestAnimationFrame(loop);return;
+}
+const k=state.keys,p=state.player,speed=2.8*dt;
+ if((state.fireHeld||k[' '])&&ts-(state.lastAutoFire||0)>=180){fire();state.lastAutoFire=ts;}
+if(k.ArrowLeft||k.a||k.A)p.x-=speed;if(k.ArrowRight||k.d||k.D)p.x+=speed;if(k.ArrowUp||k.w||k.W)p.y-=speed;if(k.ArrowDown||k.s||k.S)p.y+=speed;
+p.x=Math.max(22,Math.min(615,p.x));p.y=Math.max(22,Math.min(368,p.y));
+drawPixelVehicle(ctx,currentVehicleType(),p.x,p.y,false);
+state.enemies.forEach(e=>{
+e.x+=e.vx*dt;e.y=e.baseY+Math.sin(ts*.002+e.phase)*13;
+if(!e.ally&&e.x<20){e.x=635;e.baseY=25+Math.random()*330}
+if(e.ally&&e.x>655){e.x=700;e.hp=0}
+drawPixelVehicle(ctx,e.type,e.x,e.y,!e.ally);
+if(!e.ally&&!state.collisionAt&&Math.abs(e.x-p.x)<27&&Math.abs(e.y-p.y)<21){state.collisionAt=ts;state.collisionX=(e.x+p.x)/2;state.collisionY=(e.y+p.y)/2;message('CRASH! BOOM! VEHICLE DESTROYED!')}
+});
+if(state.gameOver)return;
+state.shots.forEach(s=>{
+s.x+=s.vx*dt;ctx.fillStyle='#d7e8a4';ctx.fillRect(s.x,s.y,9,4);
+state.enemies.forEach(e=>{if(!e.ally&&Math.abs(s.x-e.x)<22&&Math.abs(s.y-e.y)<17&&s.x<650){e.hp=0;s.x=700;state.score+=20}});
+});
+state.shots=state.shots.filter(s=>s.x<650);
+state.enemies=state.enemies.filter(e=>e.ally?e.x<=655:e.hp>0);
+if(state.enemies.every(e=>e.ally)||state.enemies.filter(e=>!e.ally).length===0){finish(true);return}
+const hp=document.getElementById('hp'),sc=document.getElementById('score'),co=document.getElementById('coins');if(hp)hp.textContent=Math.ceil(p.hp);if(sc)sc.textContent=state.score;if(co)co.textContent=state.coins;const ammoEl=document.getElementById('ammo');if(ammoEl)ammoEl.textContent=state.vehicleAmmo[state.activeVehicleIndex]??state.maxVehicleAmmo;
+requestAnimationFrame(loop);
+}
+screen.addEventListener('click',function(e){
+let a=e.target.closest('[data-action]');if(a){const act=a.dataset.action;
+if(act==='cancel-purchase'){state.pendingPurchase=null;state.pendingVehicle=null;let modal=screen.querySelector('.purchase-overlay');if(modal)modal.remove();}
+else if(act==='confirm-vehicle'){state.coins=Number(localStorage.getItem(COIN_KEY)||state.coins||0);let type=state.pendingVehicle,v=VEHICLES.find(v=>v.type===type),modal=screen.querySelector('.purchase-overlay');if(modal)modal.remove();state.pendingVehicle=null;if(v&&state.coins>=v.cost){state.coins-=v.cost;state.ownedVehicles.push(v.name);localStorage.setItem(VEHICLE_KEY,JSON.stringify(state.ownedVehicles));state.selectedVehicles[v.area]=v.type;if(v.area==='LAND')state.selectedVehicle=v.type;localStorage.setItem('greenWarsSelectedVehicles',JSON.stringify(state.selectedVehicles));saveCoins();weaponsMenu(false)}}
+else if(act==='confirm-purchase'){state.coins=Number(localStorage.getItem(COIN_KEY)||state.coins||0);let name=state.pendingPurchase,w=weapons.find(v=>v.name===name),modal=screen.querySelector('.purchase-overlay');if(modal)modal.remove();state.pendingPurchase=null;if(w&&state.coins>=w.cost&&!state.unlocked.includes(name)){state.coins-=w.cost;state.unlocked.push(name);state.weapon=name;saveCoins();if(state.inBattle){state.paused=false;state.running=true;battleScreen();state.last=performance.now();requestAnimationFrame(loop)}else weaponsMenu(false)}else if(w){message('NOT ENOUGH COINS TO UNLOCK '+name)}}
+else if(act==='menu')menu();else if(act==='select-area')areaMenu();else if(act.startsWith('area-')){state.area=act.slice(5);setDefaultWeapon();weaponsMenu(false)}
+else if(act==='weapons')weaponsMenu(false);else if(act==='back-weapons'){if(state.running){state.paused=false;state.running=true;battleScreen();state.last=performance.now();requestAnimationFrame(loop)}else areaMenu()}
+else if(act.startsWith('weapon-')){state.weapon=act.slice(7).replace(/_/g,' ');if(state.inBattle){state.paused=false;state.running=true;battleScreen();state.last=performance.now();requestAnimationFrame(loop)}else weaponsMenu(false)}
+else if(act.startsWith('buy-')){state.coins=Number(localStorage.getItem(COIN_KEY)||state.coins||0);let name=act.slice(4).replace(/_/g,' '),w=weapons.find(v=>v.name===name);if(w&&state.coins>=w.cost){state.pendingPurchase=name;screen.insertAdjacentHTML('beforeend','<div class="purchase-overlay" role="dialog" aria-modal="true" aria-labelledby="purchase-title"><div class="purchase-dialog"><div class="sub">DMG-01 // ARMORY TERMINAL</div><h2 id="purchase-title">GREEN WARS</h2><p>CONFIRM WEAPON PURCHASE?</p><div class="purchase-name">'+name+'</div><div class="cost">COST: '+w.cost+' COINS ◉</div><p>Spend coins to unlock this equipment?</p><div class="purchase-actions">'+btn('CONFIRM BUY','confirm-purchase')+btn('CANCEL','cancel-purchase',true)+'</div></div></div>');}else{message('NOT ENOUGH COINS TO UNLOCK '+name);}}
+else if(act.startsWith('vehicle-buy-')){state.coins=Number(localStorage.getItem(COIN_KEY)||state.coins||0);let type=act.slice('vehicle-buy-'.length),v=VEHICLES.find(v=>v.type===type);if(v&&state.coins>=v.cost){state.pendingVehicle=type;screen.insertAdjacentHTML('beforeend','<div class="purchase-overlay" role="dialog" aria-modal="true"><div class="purchase-dialog"><div class="sub">DMG-01 // '+v.area+' GARAGE</div><h2>GREEN WARS</h2><p>CONFIRM VEHICLE PURCHASE?</p><div class="purchase-name">'+v.name+'</div><div class="cost">COST: '+v.cost+' COINS ◉</div><p>QUANTITY: EXACTLY 1 VEHICLE</p><p>Add one '+v.name+' to your '+v.area+' fleet?</p><div class="purchase-actions">'+btn('BUY 1 VEHICLE','confirm-vehicle')+btn('CANCEL','cancel-purchase',true)+'</div></div></div>')}else{message('NOT ENOUGH COINS FOR '+(v?v.name:type))}}else if(act.startsWith('vehicle-select-')){let type=act.slice('vehicle-select-'.length),v=VEHICLES.find(v=>v.type===type);if(v&&v.area===state.area&&state.ownedVehicles.includes(v.name)){state.selectedVehicles[state.area]=type;if(state.area==='LAND')state.selectedVehicle=type;localStorage.setItem('greenWarsSelectedVehicles',JSON.stringify(state.selectedVehicles));weaponsMenu(false)}}
+else if(act==='back-weapons')areaMenu();else if(act==='start')begin();else if(act==='rematch')begin();else if(act==='fire'){/* continuous fire is handled while held */}else if(act==='change-vehicle')changeVehicle();else if(act==='planes')deploy('jet');else if(act==='subs')deploy('sub');else if(act==='helis')deploy('heli');else if(act==='battle-weapons'){state.paused=true;weaponsMenu(true)}else if(act==='pause'){state.paused=!state.paused;a.textContent=state.paused?'RESUME':'PAUSE';}
+}
+let kb=e.target.closest('[data-key]');if(kb&&e.detail===0){state.keys[kb.dataset.key]=true;setTimeout(()=>state.keys[kb.dataset.key]=false,160)}
+});
+window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if((e.key==='v'||e.key==='V')&&!e.repeat){changeVehicle();return}state.keys[e.key===' '?' ':e.key]=true;/* SPACE repeats through the battle loop while held */});
+window.addEventListener('keyup',e=>{state.keys[e.key]=false});
+// Hold FIRE on touch or mouse; hold SPACE on keyboard for continuous fire.
+const heldTouchKeys=new Map();
+screen.addEventListener('pointerdown',e=>{const kb=e.target.closest('[data-key]');if(kb){e.preventDefault();const key=kb.dataset.key;heldTouchKeys.set(e.pointerId,key);state.keys[key]=true;if(kb.setPointerCapture){try{kb.setPointerCapture(e.pointerId)}catch(_){}}return}const b=e.target.closest('[data-action="fire"]');if(!b)return;e.preventDefault();state.fireHeld=true;fire();state.lastAutoFire=performance.now();if(b.setPointerCapture&&e.pointerId!==undefined){try{b.setPointerCapture(e.pointerId)}catch(_){}}});
+const releasePointer=e=>{const key=heldTouchKeys.get(e.pointerId);if(key){heldTouchKeys.delete(e.pointerId);state.keys[key]=false}if(e.type==='pointerup'||e.type==='pointercancel'||e.type==='lostpointercapture')state.fireHeld=false};
+screen.addEventListener('pointerup',releasePointer);screen.addEventListener('pointercancel',releasePointer);screen.addEventListener('lostpointercapture',releasePointer);screen.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){state.fireHeld=false;const key=heldTouchKeys.get(e.pointerId);if(key){heldTouchKeys.delete(e.pointerId);state.keys[key]=false}}});
+menu();
+})();
+</script></body></html>
