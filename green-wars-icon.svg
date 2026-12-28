@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" shape-rendering="crispEdges">
+<rect width="512" height="512" fill="#000000"/><rect x="12" y="12" width="488" height="488" fill="none" stroke="#9bbc0f" stroke-width="12"/><rect x="26" y="26" width="460" height="460" fill="none" stroke="#306230" stroke-width="6"/>
+<path fill="#306230" d="M110 145V105H150V80H210V58H302V80H362V105H402V145H430V195H82V145Z"/><path fill="#8bac0f" d="M145 135V105H200V82H312V105H367V135H390V175H122V135Z"/><path fill="#d7e8a4" d="M205 112H307V130H205Z"/>
+<path fill="#0f380f" d="M175 142H337V160H175Z"/><path fill="#306230" d="M190 137H322V154H190Z"/><path fill="#9bbc0f" d="M208 132H305V145H208Z"/><path fill="#0f380f" d="M240 115H280V132H240Z"/><path fill="#d7e8a4" d="M248 118H272V129H248Z"/>
+<path fill="#306230" d="M48 202H130L155 220H357L382 202H464V230H390L360 248H152L122 230H48Z"/><path fill="#8bac0f" d="M62 208H127L157 226H355L385 208H450V220H385L355 239H157L127 220H62Z"/>
+<text x="256" y="278" text-anchor="middle" font-family="monospace" font-size="68" font-weight="900" letter-spacing="1" fill="#d7e8a4" stroke="#0f380f" stroke-width="7" paint-order="stroke">GREEN</text><text x="256" y="344" text-anchor="middle" font-family="monospace" font-size="78" font-weight="900" letter-spacing="3" fill="#9bbc0f" stroke="#0f380f" stroke-width="8" paint-order="stroke">WARS</text>
+<path fill="#306230" d="M145 365H367L344 390H168Z"/><path fill="#9bbc0f" d="M177 360H335V370H177Z"/><path fill="#d7e8a4" d="M220 345H292V360H220Z"/><path fill="#306230" d="M238 326H274V345H238Z"/><path fill="#0f380f" d="M155 390H205V399H155ZM230 390H280V399H230ZM305 390H355V399H305Z"/>
+<path fill="#8bac0f" d="M90 420H185V430H90ZM210 420H300V430H210ZM325 420H420V430H325Z"/>
+</svg>
